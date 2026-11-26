@@ -804,13 +804,13 @@ export default function GroceryMart() {
               name: "Himalayan Cashews",
               price: 370,
               old: 450,
-              img: "https://images.unsplash.com/photo-1563636619-e9143da7973b?q=80&w=400&auto=format&fit=crop",
+              img: "/images/nuts/himalayan-cashews.png",
             },
             {
               name: "Kernels Walnuts",
               price: 100,
               old: 150,
-              img: "https://images.unsplash.com/photo-1600188920785-12e96b303fa2?q=80&w=400&auto=format&fit=crop",
+              img: "/images/nuts/kernels-walnuts.png",
             },
             {
               name: "Himalayan Almonds",
@@ -834,7 +834,7 @@ export default function GroceryMart() {
               name: "Lay's Onion Chips",
               price: 10,
               old: 15,
-              img: "https://images.unsplash.com/photo-1566478989037-e924e94932b9?q=80&w=400&auto=format&fit=crop",
+              img: "/images/snacks/lays-onion-chips.png",
             },
             {
               name: "Cadbury Dairy Milk",
