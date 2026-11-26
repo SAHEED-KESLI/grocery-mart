@@ -171,7 +171,7 @@ export default function GroceryMart() {
         name: "Ladies Finger 500g",
         price: 350,
         old: 400,
-        img: "https://images.unsplash.com/photo-1687272110526-81106b449450?q=80&w=400&auto=format&fit=crop",
+        img: "/images/vegetables/ladies-finger.jpg",
       },
       {
         name: "Brinjal long 500g",
@@ -191,19 +191,19 @@ export default function GroceryMart() {
         name: "Prawns (Big)",
         price: 250,
         old: 320,
-        img: "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?q=80&w=400&auto=format&fit=crop",
+        img: "/images/meatandseafood/prawns.png",
       },
       {
         name: "Silver Belly Fish",
         price: 150,
         old: 180,
-        img: "https://images.unsplash.com/photo-1534948216010-7606192513f2?q=80&w=400&auto=format&fit=crop",
+        img: "/images/meatandseafood/silverbellyfish.png",
       },
       {
         name: "Prawns Meat (Small)",
         price: 180,
         old: 220,
-        img: "https://images.unsplash.com/photo-1599084993091-1cb5c0721cc6?q=80&w=400&auto=format&fit=crop",
+        img: "/images/meatandseafood/prawns.png",
       },
     ],
     BAKERY: [
@@ -659,7 +659,9 @@ export default function GroceryMart() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            {categoryProducts[activeCategoryTab].map((item, i) => (
+            {categoryProducts[
+              activeCategoryTab as keyof typeof categoryProducts
+            ].map((item, i) => (
               <div
                 key={i}
                 className="text-center group flex flex-col h-full bg-gray-50 rounded-xl p-4"
