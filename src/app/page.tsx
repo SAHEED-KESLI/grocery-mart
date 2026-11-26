@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useState, useEffect } from "react";
 import {
   Search,
@@ -515,17 +516,17 @@ export default function GroceryMart() {
                 )}
               </div>
 
-              <li
-                onClick={() => setActiveTab("CONTACT US")}
-                className={`cursor-pointer transition-colors pb-1 ${
-                  activeTab === "CONTACT US"
-                    ? "text-[#ed1b40] border-b-2 border-[#ed1b40]"
-                    : isScrolled
+              <li>
+                <Link
+                  href="/contact"
+                  className={`cursor-pointer transition-colors pb-1 ${
+                    isScrolled
                       ? "text-black hover:text-[#ed1b40]"
                       : "text-white hover:text-gray-300"
-                }`}
-              >
-                CONTACT US
+                  }`}
+                >
+                  CONTACT US
+                </Link>
               </li>
             </ul>
 
@@ -566,12 +567,11 @@ export default function GroceryMart() {
                 </li>
                 <li
                   className={`px-6 py-4 cursor-pointer ${activeTab === "CONTACT US" ? "text-[#ed1b40]" : "hover:text-[#ed1b40]"}`}
-                  onClick={() => {
-                    setActiveTab("CONTACT US");
-                    setIsMobileMenuOpen(false);
-                  }}
+                  onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  CONTACT US
+                  <Link href="/contact" className="block">
+                    CONTACT US
+                  </Link>
                 </li>
               </ul>
             </div>
