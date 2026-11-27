@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { products } from "@/data/products";
 import PageBanner from "@/components/PageBanner";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -8,14 +9,13 @@ export function generateStaticParams() {
   return products.map((product) => ({ id: String(product.id) }));
 }
 
-export default async function ProductPage({
+async function ProductContent({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
   const product = products.find((p) => p.id === Number(id));
-
   if (!product) {
     notFound();
   }
@@ -33,10 +33,22 @@ export default async function ProductPage({
     <>
       <PageBanner>
         Shop
-        <span className="block text-[#ff5063]">Single Page</span>
+        <span className="block text-primary-500">Single Page</span>
       </PageBanner>
       <Breadcrumb current={product.name} />
       <ProductDetail product={product} related={related} />
     </>
+  );
+}
+
+export default function ProductPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  return (
+    <Suspense fallback={<div>Loading product…</div>}>
+      <ProductContent params={params} />
+    </Suspense>
   );
 }

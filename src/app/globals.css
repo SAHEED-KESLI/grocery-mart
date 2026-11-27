@@ -9,35 +9,35 @@
 }
 
 @theme {
-  /* Primary — red (template --primary-color: #ed174a) */
-  --color-primary-50: #fdeef2;
-  --color-primary-100: #fbd5df;
-  --color-primary-200: #f7aebf;
-  --color-primary-300: #f27f9a;
-  --color-primary-400: #f05270;
-  --color-primary-500: #ed174a;
-  --color-primary-600: #c91340;
-  --color-primary-700: #a41035;
-  --color-primary-800: #810d2b;
-  --color-primary-900: #5f0a20;
+  /* Brand green (template primary) */
+  --color-primary-50: #f1f8ee;
+  --color-primary-100: #e0f0d8;
+  --color-primary-200: #c2e1b3;
+  --color-primary-300: #9dd285;
+  --color-primary-400: #7cbe5e;
+  --color-primary-500: #6bb252;
+  --color-primary-600: #53923d;
+  --color-primary-700: #417432;
+  --color-primary-800: #365c2c;
+  --color-primary-900: #2e4c27;
 
-  /* Secondary — blue (template --secondary-color: #233a95, hover #3c43a4) */
-  --color-secondary-50: #eef1fb;
-  --color-secondary-100: #d9dff5;
-  --color-secondary-200: #b5bfea;
-  --color-secondary-300: #8796da;
-  --color-secondary-400: #5e6ec7;
-  --color-secondary-500: #3c43a4;
-  --color-secondary-600: #233a95;
-  --color-secondary-700: #1c2f78;
-  --color-secondary-800: #162451;
-  --color-secondary-900: #111a3b;
+  /* Orange accent (template secondary) */
+  --color-secondary-50: #fdf3e7;
+  --color-secondary-100: #fce8d1;
+  --color-secondary-200: #fbd9aa;
+  --color-secondary-300: #f9c883;
+  --color-secondary-400: #f7b05a;
+  --color-secondary-500: #f7941d;
+  --color-secondary-600: #dd7a0b;
+  --color-secondary-700: #b45f0a;
+  --color-secondary-800: #8c4b08;
+  --color-secondary-900: #6e3906;
 
-  /* Dark surfaces (template dark palette: #0f183a / #0c122b / #080f29) */
-  --color-navy-700: #1b2a5e;
-  --color-navy-800: #142047;
-  --color-navy-900: #0f183a;
-  --color-navy-950: #080f29;
+  /* Dark surfaces (dark green/gray, no blue) */
+  --color-navy-700: #2d3a2d;
+  --color-navy-800: #223022;
+  --color-navy-900: #1b261b;
+  --color-navy-950: #121912;
 }
 
 @layer base {
@@ -51,7 +51,7 @@
   }
 
   .dark body {
-    background-color: #0f183a;
+    background-color: #1b261b;
     color: #b7b7b7;
   }
 
@@ -74,7 +74,7 @@
   }
 
   ::selection {
-    background-color: #ed174a;
+    background-color: #6bb252;
     color: #ffffff;
   }
 }
@@ -93,7 +93,7 @@
   }
 
   .form-field {
-    @apply w-full rounded-lg border-2 border-[#eee] bg-[#fafafb] px-3.5 py-3 text-base text-[#060606] outline-none transition-colors placeholder:text-gray-400 focus:border-secondary-300 dark:border-white/15 dark:bg-[#0c122b] dark:text-gray-100 dark:placeholder:text-gray-500;
+    @apply w-full rounded-lg border-2 border-[#eee] bg-[#fafafb] px-3.5 py-3 text-base text-[#060606] outline-none transition-colors placeholder:text-gray-400 focus:border-secondary-300 dark:border-white/15 dark:bg-[#223022] dark:text-gray-100 dark:placeholder:text-gray-500;
   }
 
   .footer-heading {

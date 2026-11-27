@@ -167,7 +167,7 @@ export default function CheckoutPage() {
                 <dl className="mt-4 space-y-3 text-sm">
                   <div className="flex justify-between">
                     <dt className="text-[#999] dark:text-gray-400">
-                      Items ({totalItems})
+                      Subtotal ({totalItems})
                     </dt>
                     <dd className="font-semibold text-[#060606] dark:text-white">
                       {formatNaira(totalPrice)}

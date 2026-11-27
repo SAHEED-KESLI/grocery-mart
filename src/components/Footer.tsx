@@ -223,7 +223,7 @@ export default function Footer() {
               href="https://w3layouts.com/"
               target="_blank"
               rel="noreferrer"
-              className="text-[#3c43a4] transition-colors hover:text-primary-500 dark:text-secondary-300"
+              className="text-secondary-600 transition-colors hover:text-primary-500 dark:text-secondary-300"
             >
               W3Layouts
             </a>

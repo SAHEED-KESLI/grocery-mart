@@ -79,7 +79,7 @@ export default function ProductDetail({
             </div>
 
             <div className="mb-8">
-              <h5 className="mb-3 text-[16px] font-medium uppercase text-[#3c43a4] dark:text-secondary-300">
+              <h5 className="mb-3 text-[16px] font-medium uppercase text-secondary-600 dark:text-secondary-300">
                 <i>Description</i>
               </h5>
               <p className="text-[15px] leading-[1.8] text-[#999] dark:text-gray-400">
@@ -89,7 +89,7 @@ export default function ProductDetail({
 
             {/* quality stepper */}
             <div className="mb-8">
-              <h5 className="mb-4 text-[16px] font-medium uppercase text-[#3c43a4] dark:text-secondary-300">
+              <h5 className="mb-4 text-[16px] font-medium uppercase text-secondary-600 dark:text-secondary-300">
                 Quality :
               </h5>
               <div className="inline-flex items-center rounded-md border border-[#e1e1e1] dark:border-white/15">
@@ -121,7 +121,7 @@ export default function ProductDetail({
 
             {/* pack sizes */}
             <div className="mb-8">
-              <h5 className="mb-4 text-[16px] font-medium uppercase text-[#3c43a4] dark:text-secondary-300">
+              <h5 className="mb-4 text-[16px] font-medium uppercase text-secondary-600 dark:text-secondary-300">
                 Quantity :
               </h5>
               <div className="flex flex-wrap gap-6">

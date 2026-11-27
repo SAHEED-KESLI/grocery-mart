@@ -2,7 +2,8 @@ export type Category =
   | "Vegetables"
   | "Seafood"
   | "Bakery"
-  | "Drinks";
+  | "Drinks"
+  | "Dairy";
 
 export interface Product {
   id: number;
@@ -23,6 +24,7 @@ export const CATEGORIES: Category[] = [
   "Seafood",
   "Bakery",
   "Drinks",
+  "Dairy",
 ];
 
 export const products: Product[] = [
@@ -193,6 +195,62 @@ export const products: Product[] = [
     stock: 45,
     isOnSale: true,
     brand: "Cool Sips",
+  },
+  {
+    id: 13,
+    name: "Banana Cavendish 1kg",
+    price: 450,
+    oldPrice: 500,
+    category: "Vegetables",
+    image: "/images/template/f2.png",
+    description:
+      "Ripe Cavendish bananas, sweet and creamy. Perfect for smoothies and snacks.",
+    rating: 4.7,
+    stock: 40,
+    isOnSale: true,
+    brand: "Fresh Farm",
+  },
+  {
+    id: 14,
+    name: "Banana Plantain 1kg",
+    price: 600,
+    oldPrice: 650,
+    category: "Vegetables",
+    image: "/images/template/f4.png",
+    description:
+      "Firm plantain bananas for frying, boiling or making dodo.",
+    rating: 4.6,
+    stock: 30,
+    isOnSale: true,
+    brand: "Green Leaf",
+  },
+  {
+    id: 15,
+    name: "Fresh Milk 1L",
+    price: 700,
+    oldPrice: 750,
+    category: "Dairy",
+    image: "/images/template/d1.png",
+    description:
+      "Pasteurized fresh cow milk. Rich, creamy and delivered cold.",
+    rating: 4.8,
+    stock: 25,
+    isOnSale: true,
+    brand: "Dairy Fresh",
+  },
+  {
+    id: 16,
+    name: "Greek Yogurt 500g",
+    price: 950,
+    oldPrice: 1000,
+    category: "Dairy",
+    image: "/images/template/d2.png",
+    description:
+      "Thick Greek-style yogurt with live cultures. Great for breakfast.",
+    rating: 4.5,
+    stock: 20,
+    isOnSale: false,
+    brand: "Dairy Fresh",
   },
 ];
 

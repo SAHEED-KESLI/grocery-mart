@@ -89,7 +89,7 @@ export default function ProductCard({
           type="button"
           onClick={handleAdd}
           disabled={outOfStock}
-          className="mt-4 rounded-[5px] border border-[#c1c1c1] bg-transparent px-[21px] py-[7px] text-[14px] text-[#060606] transition-colors duration-500 hover:border-[#3c43a4] hover:bg-[#3c43a4] hover:text-white disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/30 dark:text-gray-100 dark:hover:border-[#3c43a4]"
+          className="mt-4 rounded-[5px] border border-[#c1c1c1] bg-transparent px-[21px] py-[7px] text-[14px] text-[#060606] transition-colors duration-500 hover:border-secondary-500 hover:bg-secondary-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/30 dark:text-gray-100 dark:hover:border-secondary-500"
         >
           {added ? "Added!" : "Add to Cart"}
         </button>

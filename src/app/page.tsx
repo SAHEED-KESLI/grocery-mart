@@ -114,7 +114,7 @@ export default function HomePage() {
                   height={310}
                   className="h-auto w-full"
                 />
-                <div className="absolute right-[5%] top-[5%] flex h-[80px] w-[80px] flex-col items-center justify-center rounded-full bg-[#3c43a4] md:h-[100px] md:w-[100px]">
+                <div className="absolute right-[5%] top-[5%] flex h-[80px] w-[80px] flex-col items-center justify-center rounded-full bg-secondary-500 md:h-[100px] md:w-[100px]">
                   <h5 className="text-[1.2em] leading-tight text-white">
                     30%
                     <span className="block">Off/-</span>

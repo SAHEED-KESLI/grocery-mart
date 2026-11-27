@@ -105,7 +105,7 @@ function ShopBrowser({
             <div className="mx-auto max-w-[340px]">
               {/* categories */}
               <div className="mb-8">
-                <h3 className="relative mb-4 pl-[2em] text-[1.3em] before:absolute before:left-0 before:top-1/2 before:h-px before:w-[14%] before:bg-[#3c43a4]">
+                <h3 className="relative mb-4 pl-[2em] text-[1.3em] before:absolute before:left-0 before:top-1/2 before:h-px before:w-[14%] before:bg-secondary-500">
                   Categories
                 </h3>
                 <div className="mx-auto w-[70%] border border-[#e1e1e1] px-6 py-6 dark:border-white/15">
@@ -144,7 +144,7 @@ function ShopBrowser({
 
               {/* brand */}
               <div className="mb-8">
-                <h3 className="relative mb-4 pl-[2em] text-[1.3em] before:absolute before:left-0 before:top-1/2 before:h-px before:w-[14%] before:bg-[#3c43a4]">
+                <h3 className="relative mb-4 pl-[2em] text-[1.3em] before:absolute before:left-0 before:top-1/2 before:h-px before:w-[14%] before:bg-secondary-500">
                   Brand
                 </h3>
                 <div className="mx-auto w-[70%] border border-[#e1e1e1] px-6 py-6 dark:border-white/15">
@@ -168,7 +168,7 @@ function ShopBrowser({
 
               {/* price */}
               <div>
-                <h3 className="relative mb-4 pl-[2em] text-[1.3em] before:absolute before:left-0 before:top-1/2 before:h-px before:w-[14%] before:bg-[#3c43a4]">
+                <h3 className="relative mb-4 pl-[2em] text-[1.3em] before:absolute before:left-0 before:top-1/2 before:h-px before:w-[14%] before:bg-secondary-500">
                   Price
                 </h3>
                 <div className="mx-auto w-[70%] border border-[#e1e1e1] px-6 py-6 dark:border-white/15">
