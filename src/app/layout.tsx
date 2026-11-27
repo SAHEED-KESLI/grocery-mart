@@ -26,8 +26,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body className="flex min-h-screen flex-col bg-white font-sans text-gray-900 antialiased">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable}`}
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("grocery-theme")==="dark"){document.documentElement.classList.add("dark")}}catch(e){}`,
+          }}
+        />
+      </head>
+      <body className="flex min-h-screen flex-col bg-white font-sans text-gray-800 antialiased dark:bg-navy-900 dark:text-gray-200">
         <Providers>
           <Navbar />
           <main className="flex-1">{children}</main>

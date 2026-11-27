@@ -1,31 +1,47 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @theme {
-  /* Brand green (template primary) */
-  --color-brand-50: #f1f8ee;
-  --color-brand-100: #e0f0d8;
-  --color-brand-200: #c2e1b3;
-  --color-brand-300: #9dd285;
-  --color-brand-400: #7cbe5e;
-  --color-brand-500: #6bb252;
-  --color-brand-600: #53923d;
-  --color-brand-700: #417432;
-  --color-brand-800: #365c2c;
-  --color-brand-900: #2e4c27;
+  /* Primary — red (template --primary-color: #ed174a) */
+  --color-primary-50: #fdeef2;
+  --color-primary-100: #fbd5df;
+  --color-primary-200: #f7aebf;
+  --color-primary-300: #f27f9a;
+  --color-primary-400: #f05270;
+  --color-primary-500: #ed174a;
+  --color-primary-600: #c91340;
+  --color-primary-700: #a41035;
+  --color-primary-800: #810d2b;
+  --color-primary-900: #5f0a20;
 
-  /* Orange accent */
-  --color-accent-400: #ffc14d;
-  --color-accent-500: #f7941d;
-  --color-accent-600: #dd7a0b;
-  --color-accent-700: #b45f0a;
+  /* Secondary — blue (template --secondary-color: #233a95, hover #3c43a4) */
+  --color-secondary-50: #eef1fb;
+  --color-secondary-100: #d9dff5;
+  --color-secondary-200: #b5bfea;
+  --color-secondary-300: #8796da;
+  --color-secondary-400: #5e6ec7;
+  --color-secondary-500: #3c43a4;
+  --color-secondary-600: #233a95;
+  --color-secondary-700: #1c2f78;
+  --color-secondary-800: #162451;
+  --color-secondary-900: #111a3b;
+
+  /* Dark surfaces (template dark palette: #0f183a / #0c122b / #080f29) */
+  --color-navy-700: #1b2a5e;
+  --color-navy-800: #142047;
+  --color-navy-900: #0f183a;
+  --color-navy-950: #080f29;
 }
 
-body {
-  background-color: #ffffff;
-  color: #1f2937;
+@layer base {
+  body {
+    background-color: #ffffff;
+    color: #1f2937;
+  }
 }

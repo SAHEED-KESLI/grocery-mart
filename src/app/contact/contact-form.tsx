@@ -39,10 +39,12 @@ export default function ContactForm() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-16">
       <div className="text-center">
-        <h1 className="text-3xl font-extrabold text-gray-900 md:text-4xl">
+        <h1 className="text-3xl font-extrabold text-gray-900 md:text-4xl dark:text-white">
           Contact Us
         </h1>
-        <p className="mt-2 text-gray-500">We would love to hear from you</p>
+        <p className="mt-2 text-gray-500 dark:text-gray-400">
+          We would love to hear from you
+        </p>
       </div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-2">
@@ -51,15 +53,17 @@ export default function ContactForm() {
           {info.map((item) => (
             <div
               key={item.title}
-              className="flex items-start gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm"
+              className="flex items-start gap-4 rounded-xl border border-gray-100 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-navy-800"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-600">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary-50 text-secondary-600 dark:bg-navy-700 dark:text-secondary-300">
                 <item.icon className="h-6 w-6" />
               </span>
               <div>
-                <h3 className="font-bold text-gray-900">{item.title}</h3>
+                <h3 className="font-bold text-gray-900 dark:text-white">
+                  {item.title}
+                </h3>
                 {item.lines.map((line) => (
-                  <p key={line} className="text-sm text-gray-500">
+                  <p key={line} className="text-sm text-gray-500 dark:text-gray-400">
                     {line}
                   </p>
                 ))}
@@ -68,7 +72,7 @@ export default function ContactForm() {
           ))}
 
           {/* map placeholder */}
-          <div className="flex h-52 items-center justify-center rounded-2xl border border-dashed border-brand-300 bg-brand-50 text-brand-600">
+          <div className="flex h-52 items-center justify-center rounded-xl border border-dashed border-secondary-200 bg-secondary-50 text-secondary-600 dark:border-white/20 dark:bg-navy-800 dark:text-secondary-300">
             <div className="text-center">
               <MapPin className="mx-auto h-8 w-8" />
               <p className="mt-2 font-semibold">Find us on the map</p>
@@ -79,13 +83,13 @@ export default function ContactForm() {
         {/* form */}
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm"
+          className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-navy-800"
         >
           <div className="grid gap-4">
             <div>
               <label
                 htmlFor="name"
-                className="mb-1 block text-sm font-semibold text-gray-700"
+                className="mb-1 block text-sm font-semibold text-gray-700 dark:text-gray-200"
               >
                 Name
               </label>
@@ -94,13 +98,13 @@ export default function ContactForm() {
                 name="name"
                 required
                 placeholder="Your name"
-                className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-brand-500"
+                className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-secondary-600 dark:border-white/15 dark:bg-navy-900 dark:text-gray-100"
               />
             </div>
             <div>
               <label
                 htmlFor="email"
-                className="mb-1 block text-sm font-semibold text-gray-700"
+                className="mb-1 block text-sm font-semibold text-gray-700 dark:text-gray-200"
               >
                 Email
               </label>
@@ -110,13 +114,13 @@ export default function ContactForm() {
                 type="email"
                 required
                 placeholder="you@example.com"
-                className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-brand-500"
+                className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-secondary-600 dark:border-white/15 dark:bg-navy-900 dark:text-gray-100"
               />
             </div>
             <div>
               <label
                 htmlFor="message"
-                className="mb-1 block text-sm font-semibold text-gray-700"
+                className="mb-1 block text-sm font-semibold text-gray-700 dark:text-gray-200"
               >
                 Message
               </label>
@@ -126,17 +130,17 @@ export default function ContactForm() {
                 required
                 rows={5}
                 placeholder="How can we help?"
-                className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-brand-500"
+                className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-secondary-600 dark:border-white/15 dark:bg-navy-900 dark:text-gray-100"
               />
             </div>
             <button
               type="submit"
-              className="rounded-full bg-brand-500 py-3 font-semibold text-white transition hover:bg-brand-600"
+              className="rounded-full bg-primary-500 py-3 font-semibold text-white transition hover:bg-primary-600"
             >
               Send Message
             </button>
             {sent && (
-              <p role="status" className="text-center font-semibold text-brand-600">
+              <p role="status" className="text-center font-semibold text-green-600">
                 Message sent!
               </p>
             )}
