@@ -35,7 +35,7 @@ const categoryLinks: { label: string; href: string }[] = [
     label: "Beverages",
     href: `/shop?category=${encodeURIComponent("Drinks")}`,
   },
-  { label: "Breakfast & Dairy", href: "/shop" },
+  { label: "Breakfast & Dairy", href: `/shop?category=${encodeURIComponent("Dairy")}` },
 ];
 
 const socials = [
