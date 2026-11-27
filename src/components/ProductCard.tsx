@@ -3,14 +3,24 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Star, ShoppingCart } from "lucide-react";
 import type { Product } from "@/data/products";
 import { formatNaira } from "@/lib/format";
 import { useCart } from "@/context/CartContext";
 
-export default function ProductCard({ product }: { product: Product }) {
+export default function ProductCard({
+  product,
+  align = "left",
+  portrait = false,
+  showBadge = false,
+}: {
+  product: Product;
+  align?: "left" | "center";
+  portrait?: boolean;
+  showBadge?: boolean;
+}) {
   const { addToCart } = useCart();
   const [added, setAdded] = useState(false);
+  const outOfStock = product.stock === 0;
 
   const handleAdd = () => {
     addToCart(product);
@@ -18,24 +28,29 @@ export default function ProductCard({ product }: { product: Product }) {
     window.setTimeout(() => setAdded(false), 1500);
   };
 
-  const outOfStock = product.stock === 0;
-
   return (
-    <div className="group flex flex-col overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition hover:shadow-md dark:border-white/10 dark:bg-navy-800">
+    <article
+      className={`group flex h-full flex-col ${
+        align === "center" ? "items-center text-center" : "items-start text-left"
+      }`}
+    >
       <Link
         href={`/product/${product.id}`}
-        className="relative block aspect-[4/3] overflow-hidden bg-white dark:bg-navy-800"
+        className={`relative block w-full overflow-hidden rounded-lg bg-[#f4f4f4] dark:bg-navy-950 ${
+          portrait ? "aspect-[3/4]" : "aspect-square"
+        }`}
+        aria-label={product.name}
       >
         <Image
           src={product.image}
           alt={product.name}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          className="object-cover transition duration-300 group-hover:scale-105"
+          sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 280px"
+          className="object-contain transition-transform duration-500 group-hover:scale-105"
         />
-        {product.isOnSale && (
-          <span className="absolute left-3 top-3 rounded-full bg-primary-500 px-2.5 py-1 text-xs font-bold text-white">
-            Sale
+        {showBadge && product.isOnSale && (
+          <span className="absolute right-[5%] top-[5%] flex h-12 w-12 items-center justify-center rounded-full bg-secondary-500 text-[11px] font-semibold text-white">
+            New
           </span>
         )}
         {outOfStock && (
@@ -45,59 +60,40 @@ export default function ProductCard({ product }: { product: Product }) {
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col p-4">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-secondary-600">
-          {product.category}
-        </span>
-        <Link
-          href={`/product/${product.id}`}
-          className="mt-1 font-semibold text-gray-900 transition hover:text-primary-500 dark:text-white"
-        >
-          {product.name}
-        </Link>
+      <div
+        className={`flex w-full flex-1 flex-col pt-5 ${
+          align === "center" ? "items-center" : ""
+        }`}
+      >
+        <h3 className="text-[18px] font-bold leading-6">
+          <Link
+            href={`/product/${product.id}`}
+            className="text-primary-500 transition-colors hover:text-secondary-600 hover:no-underline dark:hover:text-secondary-300"
+          >
+            {product.name}
+          </Link>
+        </h3>
 
-        <div className="mt-1 flex items-center gap-0.5 text-amber-400">
-          {[1, 2, 3, 4, 5].map((n) => (
-            <Star
-              key={n}
-              className={`h-3.5 w-3.5 ${
-                n <= Math.round(product.rating)
-                  ? "fill-current"
-                  : "fill-gray-200 text-gray-200 dark:fill-gray-600 dark:text-gray-600"
-              }`}
-            />
-          ))}
-          <span className="ml-1 text-xs text-gray-500 dark:text-gray-400">
-            {product.rating.toFixed(1)}
-          </span>
-        </div>
-
-        <div className="mt-2 flex items-baseline gap-2">
-          <span className="text-lg font-extrabold text-primary-500">
-            {formatNaira(product.price)}
-          </span>
-          {product.isOnSale && (
-            <span className="text-sm text-gray-400 line-through dark:text-gray-500">
+        <div className="mt-2 flex flex-wrap items-baseline justify-center gap-x-3">
+          {product.oldPrice > product.price && (
+            <span className="text-[15px] font-light text-[#999] line-through dark:text-gray-500">
               {formatNaira(product.oldPrice)}
             </span>
           )}
+          <span className="text-[19px] font-semibold text-[#060606] dark:text-white">
+            {formatNaira(product.price)}
+          </span>
         </div>
 
         <button
+          type="button"
           onClick={handleAdd}
           disabled={outOfStock}
-          className={`mt-3 flex items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold transition ${
-            outOfStock
-              ? "cursor-not-allowed border-gray-200 bg-gray-100 text-gray-400"
-              : added
-                ? "border-secondary-600 bg-secondary-600 text-white"
-                : "border-gray-300 bg-transparent text-gray-700 hover:border-secondary-500 hover:bg-secondary-500 hover:text-white dark:border-white/20 dark:text-gray-200"
-          }`}
+          className="mt-4 rounded-[5px] border border-[#c1c1c1] bg-transparent px-[21px] py-[7px] text-[14px] text-[#060606] transition-colors duration-500 hover:border-[#3c43a4] hover:bg-[#3c43a4] hover:text-white disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/30 dark:text-gray-100 dark:hover:border-[#3c43a4]"
         >
-          <ShoppingCart className="h-4 w-4" />
           {added ? "Added!" : "Add to Cart"}
         </button>
       </div>
-    </div>
+    </article>
   );
 }

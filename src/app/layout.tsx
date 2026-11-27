@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Grocery Mart",
-  description: "Online Grocery Shopping",
+  title: "Grocery Mart - Online Grocery Shopping",
+  description: "Fresh groceries, fair prices and fast delivery right to your door.",
 };
 
 export default function RootLayout({

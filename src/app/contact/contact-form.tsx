@@ -1,29 +1,21 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
+import {
+  FacebookIcon,
+  GithubIcon,
+  InstagramIcon,
+  LinkedinIcon,
+  TwitterIcon,
+} from "@/components/SocialIcons";
 
-const info = [
-  {
-    icon: MapPin,
-    title: "Visit Us",
-    lines: ["10001, 5th Avenue,", "London, UK"],
-  },
-  {
-    icon: Phone,
-    title: "Call Us",
-    lines: ["+44-000-888-999", "+44-000-888-998"],
-  },
-  {
-    icon: Mail,
-    title: "Email Us",
-    lines: ["info@grocerymart.com", "support@grocerymart.com"],
-  },
-  {
-    icon: Clock,
-    title: "Working Hours",
-    lines: ["Mon - Sat: 8am - 9pm", "Sunday: Closed"],
-  },
+const socials = [
+  { name: "Twitter", Icon: TwitterIcon },
+  { name: "Facebook", Icon: FacebookIcon },
+  { name: "LinkedIn", Icon: LinkedinIcon },
+  { name: "GitHub", Icon: GithubIcon },
+  { name: "Instagram", Icon: InstagramIcon },
 ];
 
 export default function ContactForm() {
@@ -37,115 +29,131 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16">
-      <div className="text-center">
-        <h1 className="text-3xl font-extrabold text-gray-900 md:text-4xl dark:text-white">
-          Contact Us
-        </h1>
-        <p className="mt-2 text-gray-500 dark:text-gray-400">
-          We would love to hear from you
-        </p>
-      </div>
+    <div>
+      <section className="py-12 lg:py-16" id="contact">
+        <div className="container-site">
+          <div className="grid gap-10 lg:grid-cols-2">
+            {/* info */}
+            <div className="lg:pe-10">
+              <h2 className="mb-4 text-[28px] font-bold leading-[38px] text-[#060606] dark:text-white">
+                Contact Info
+              </h2>
+              <p className="mb-10 text-[18px] leading-[30px] text-[#363636] dark:text-gray-300">
+                We enjoy discussing new projects and design challenges. Please
+                share as much info, as possible so we can get the most out of
+                our first catch-up.
+              </p>
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-2">
-        {/* contact info */}
-        <div className="space-y-4">
-          {info.map((item) => (
-            <div
-              key={item.title}
-              className="flex items-start gap-4 rounded-xl border border-gray-100 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-navy-800"
-            >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary-50 text-secondary-600 dark:bg-navy-700 dark:text-secondary-300">
-                <item.icon className="h-6 w-6" />
-              </span>
-              <div>
-                <h3 className="font-bold text-gray-900 dark:text-white">
-                  {item.title}
-                </h3>
-                {item.lines.map((line) => (
-                  <p key={line} className="text-sm text-gray-500 dark:text-gray-400">
-                    {line}
-                  </p>
+              <ul className="space-y-4">
+                <li className="flex items-center gap-4 text-[15px] text-[#363636] dark:text-gray-300">
+                  <MapPin className="h-5 w-5 shrink-0 text-secondary-600 dark:text-secondary-300" />
+                  10001, 5th Avenue, 12202 street, USA.
+                </li>
+                <li className="flex items-center gap-4 text-[15px]">
+                  <Phone className="h-5 w-5 shrink-0 text-secondary-600 dark:text-secondary-300" />
+                  <a
+                    href="tel:+1211127368"
+                    className="text-[#363636] transition-colors hover:text-primary-500 dark:text-gray-300 dark:hover:text-primary-400"
+                  >
+                    +1(21) 112 7368
+                  </a>
+                </li>
+                <li className="flex items-center gap-4 text-[15px]">
+                  <Mail className="h-5 w-5 shrink-0 text-secondary-600 dark:text-secondary-300" />
+                  <a
+                    href="mailto:example@mail.com"
+                    className="text-[#363636] transition-colors hover:text-primary-500 dark:text-gray-300 dark:hover:text-primary-400"
+                  >
+                    example@mail.com
+                  </a>
+                </li>
+              </ul>
+
+              <h4 className="mb-3 mt-10 text-[16px] font-semibold capitalize text-[#060606] dark:text-white">
+                Follow Us
+              </h4>
+              <ul className="flex items-center">
+                {socials.map(({ name, Icon }) => (
+                  <li key={name}>
+                    <a
+                      href="#"
+                      aria-label={name}
+                      className="mr-3.5 text-[24px] text-secondary-600 transition-colors hover:text-primary-500 dark:text-secondary-300"
+                    >
+                      <Icon className="h-5 w-5" />
+                    </a>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
-          ))}
 
-          {/* map placeholder */}
-          <div className="flex h-52 items-center justify-center rounded-xl border border-dashed border-secondary-200 bg-secondary-50 text-secondary-600 dark:border-white/20 dark:bg-navy-800 dark:text-secondary-300">
-            <div className="text-center">
-              <MapPin className="mx-auto h-8 w-8" />
-              <p className="mt-2 font-semibold">Find us on the map</p>
-            </div>
+            {/* form */}
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="Your Name*"
+                  required
+                  className="form-field"
+                />
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="Your Email*"
+                  required
+                  className="form-field"
+                />
+                <input
+                  type="text"
+                  name="subject"
+                  placeholder="Subject*"
+                  required
+                  className="form-field"
+                />
+                <input
+                  type="text"
+                  name="website"
+                  placeholder="Website URL*"
+                  required
+                  className="form-field"
+                />
+              </div>
+              <textarea
+                name="message"
+                placeholder="Type your message here*"
+                required
+                rows={6}
+                className="form-field resize-none"
+              />
+              <button type="submit" className="btn-primary">
+                Send Message
+              </button>
+              {sent && (
+                <p
+                  role="status"
+                  className="font-semibold text-green-600 dark:text-green-400"
+                >
+                  Message sent!
+                </p>
+              )}
+            </form>
           </div>
         </div>
+      </section>
 
-        {/* form */}
-        <form
-          onSubmit={handleSubmit}
-          className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-navy-800"
-        >
-          <div className="grid gap-4">
-            <div>
-              <label
-                htmlFor="name"
-                className="mb-1 block text-sm font-semibold text-gray-700 dark:text-gray-200"
-              >
-                Name
-              </label>
-              <input
-                id="name"
-                name="name"
-                required
-                placeholder="Your name"
-                className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-secondary-600 dark:border-white/15 dark:bg-navy-900 dark:text-gray-100"
-              />
-            </div>
-            <div>
-              <label
-                htmlFor="email"
-                className="mb-1 block text-sm font-semibold text-gray-700 dark:text-gray-200"
-              >
-                Email
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                required
-                placeholder="you@example.com"
-                className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-secondary-600 dark:border-white/15 dark:bg-navy-900 dark:text-gray-100"
-              />
-            </div>
-            <div>
-              <label
-                htmlFor="message"
-                className="mb-1 block text-sm font-semibold text-gray-700 dark:text-gray-200"
-              >
-                Message
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                required
-                rows={5}
-                placeholder="How can we help?"
-                className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-secondary-600 dark:border-white/15 dark:bg-navy-900 dark:text-gray-100"
-              />
-            </div>
-            <button
-              type="submit"
-              className="rounded-full bg-primary-500 py-3 font-semibold text-white transition hover:bg-primary-600"
-            >
-              Send Message
-            </button>
-            {sent && (
-              <p role="status" className="text-center font-semibold text-green-600">
-                Message sent!
-              </p>
-            )}
-          </div>
-        </form>
+      {/* map */}
+      <div className="w-full">
+        <iframe
+          title="Grocery Mart location"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d317718.69319292053!2d-0.3817765050863085!3d51.528307984912544!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47d8a00baf21de75%3A0x52963a5addd52a99!2sLondon%2C+UK!5e0!3m2!1sen!2spl!4v1562654563739!5m2!1sen!2spl"
+          width="100%"
+          height="400"
+          style={{ border: 0 }}
+          allowFullScreen
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
       </div>
     </div>
   );

@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { products } from "@/data/products";
+import PageBanner from "@/components/PageBanner";
+import Breadcrumb from "@/components/Breadcrumb";
 import ProductDetail from "./product-detail";
 
 export function generateStaticParams() {
@@ -27,5 +29,14 @@ export default async function ProductPage({
   );
   const related = [...sameCategory, ...others].slice(0, 3);
 
-  return <ProductDetail product={product} related={related} />;
+  return (
+    <>
+      <PageBanner>
+        Shop
+        <span className="block text-[#ff5063]">Single Page</span>
+      </PageBanner>
+      <Breadcrumb current={product.name} />
+      <ProductDetail product={product} related={related} />
+    </>
+  );
 }

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import PageBanner from "@/components/PageBanner";
+import Breadcrumb from "@/components/Breadcrumb";
 import ContactForm from "./contact-form";
 
 export const metadata: Metadata = {
@@ -7,5 +9,11 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  return <ContactForm />;
+  return (
+    <>
+      <PageBanner>Contact Us</PageBanner>
+      <Breadcrumb current="Contact Us" />
+      <ContactForm />
+    </>
+  );
 }

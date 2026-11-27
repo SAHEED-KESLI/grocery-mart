@@ -1,147 +1,203 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Truck, BadgeCheck, RotateCcw, Headphones } from "lucide-react";
-import { products, CATEGORIES } from "@/data/products";
+import { Play } from "lucide-react";
+import { products } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
+import HomeProductTabs from "@/components/HomeProductTabs";
+import SectionTitle from "@/components/SectionTitle";
 
-const categoryEmoji: Record<string, string> = {
-  Fruits: "🍎",
-  Vegetables: "🥕",
-  Dairy: "🥛",
-  Bakery: "🍞",
-  Drinks: "🥤",
-  Snacks: "🍿",
-};
-
-const features = [
-  {
-    icon: Truck,
-    title: "Free Delivery",
-    text: "On all orders above ₦10,000.",
-  },
-  {
-    icon: BadgeCheck,
-    title: "Fresh & Quality",
-    text: "Hand-picked produce every day.",
-  },
-  {
-    icon: RotateCcw,
-    title: "Easy Returns",
-    text: "Not happy? Return within 7 days.",
-  },
-  {
-    icon: Headphones,
-    title: "24/7 Support",
-    text: "We are here whenever you need us.",
-  },
-];
+const brands = ["tb1", "tb2", "tb3", "tb4", "tb5"];
 
 export default function HomePage() {
-  const featured = products.filter((p) => p.isOnSale).slice(0, 4);
+  const topProducts = products.slice(0, 8);
 
   return (
     <>
       {/* hero */}
-      <section className="relative overflow-hidden bg-secondary-900">
-        <Image
-          src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=2000&auto=format&fit=crop"
-          alt="Grocery aisle"
-          fill
-          priority
-          className="object-cover opacity-30"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-secondary-900/50" />
-        <div className="relative mx-auto max-w-7xl px-4 py-20 md:py-28">
-          <p className="text-sm font-bold uppercase tracking-[0.25em] text-primary-300">
-            Start your daily online shopping!
-          </p>
-          <h1 className="mt-4 max-w-2xl text-4xl font-extrabold leading-tight text-white md:text-6xl">
-            Stay home &amp; we will deliver your daily needs
-          </h1>
-          <p className="mt-5 max-w-xl text-lg text-gray-200">
-            Fresh groceries, fair prices and fast delivery right to your door.
-          </p>
-          <Link
-            href="/shop"
-            className="mt-8 inline-block rounded-full bg-primary-500 px-8 py-3.5 text-lg font-bold text-white shadow-lg transition hover:bg-primary-600"
-          >
-            Shop Now
-          </Link>
-        </div>
-      </section>
-
-      {/* categories */}
-      <section className="mx-auto max-w-7xl px-4 py-16">
-        <h2 className="text-center text-3xl font-extrabold text-gray-900 dark:text-white">
-          Shop by Category
-        </h2>
-        <p className="mt-2 text-center text-gray-500 dark:text-gray-400">
-          Browse our fresh departments
-        </p>
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          {CATEGORIES.map((category) => (
-            <Link
-              key={category}
-              href={`/shop?category=${encodeURIComponent(category)}`}
-              className="flex flex-col items-center gap-2 rounded-xl border border-gray-100 bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:border-secondary-400 hover:shadow-md dark:border-white/10 dark:bg-navy-800"
-            >
-              <span className="text-4xl">{categoryEmoji[category]}</span>
-              <span className="font-semibold text-gray-800 dark:text-gray-100">
-                {category}
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* featured products */}
-      <section className="bg-gray-50 py-16 dark:bg-navy-950">
-        <div className="mx-auto max-w-7xl px-4">
-          <div className="flex items-end justify-between">
+      <section className="grid min-h-[80vh] items-center bg-[url('/images/template/banner8.jpg')] bg-cover bg-center py-12">
+        <div className="container-site">
+          <div className="grid items-center gap-10 py-4 md:grid-cols-2">
             <div>
-              <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white">
-                Featured Products
-              </h2>
-              <p className="mt-2 text-gray-500 dark:text-gray-400">
-                Deals you do not want to miss
+              <p className="mb-1 text-[15px] uppercase text-white">
+                Start your daily online shopping!
               </p>
+              <h1 className="mb-6 text-[40px] font-bold leading-[1.2] text-white md:text-[48px] md:leading-[58px]">
+                Stay home &amp; we will deliver your daily need&apos;s
+              </h1>
+              <div className="mt-8 flex items-center">
+                <Link href="/shop" className="btn-primary">
+                  Shop Now
+                </Link>
+              </div>
             </div>
-            <Link
-              href="/shop"
-              className="font-semibold text-secondary-600 transition hover:text-primary-500 dark:text-secondary-300"
-            >
-              View All Products →
+            <div className="relative mx-auto w-full max-w-[597px]">
+              <Image
+                src="/images/template/banner-img.png"
+                alt="Grocery Mart products"
+                width={705}
+                height={354}
+                priority
+                className="h-auto w-full object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* banner-bottom: video + category tabs */}
+      <section className="py-12 lg:py-24">
+        <div className="container-site">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <div className="relative overflow-hidden rounded-lg">
+                <Image
+                  src="/images/template/image1.jpg"
+                  alt="Grocery Mart video"
+                  width={640}
+                  height={640}
+                  className="h-auto w-full object-cover"
+                />
+                <a
+                  href="https://player.vimeo.com/video/106183791?h=b24e6f79f8"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Play video"
+                  className="absolute inset-0 grid place-items-center"
+                >
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/95 text-primary-500 shadow-lg transition-transform hover:scale-110">
+                    <Play className="ml-0.5 h-6 w-6 fill-current" />
+                  </span>
+                </a>
+              </div>
+            </div>
+            <div className="lg:col-span-7">
+              <HomeProductTabs />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* cashback promo */}
+      <div className="grid md:grid-cols-12">
+        <div className="flex min-h-[360px] items-center justify-end bg-[url('/images/template/bgs1.jpg')] bg-cover bg-center md:col-span-7 md:min-h-[400px]">
+          <div className="px-6 py-12 text-right md:pr-[5em]">
+            <h3 className="text-[14px] capitalize text-[#212121]">
+              Free Delivery
+              <span className="mt-1 block text-[2.5em] font-bold leading-none text-primary-500 md:text-[3em]">
+                20% <i className="not-italic text-[#222]">Cashback</i>
+              </span>
+            </h3>
+            <Link href="/shop" className="btn-primary mt-6">
+              Shop Now
             </Link>
           </div>
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {featured.map((product) => (
-              <ProductCard key={product.id} product={product} />
+        </div>
+        <div className="relative flex min-h-[360px] items-center justify-center bg-[url('/images/template/bgs2.jpg')] bg-cover bg-center md:col-span-5 md:min-h-[400px]">
+          <div className="absolute inset-0 bg-[#0c0c0c]/20" />
+          <h4 className="relative max-w-[200px] rounded-lg border-2 border-white bg-[#222] px-5 py-5 text-center text-[16px] font-bold uppercase text-white">
+            Organic Foods
+          </h4>
+        </div>
+      </div>
+
+      {/* special deals */}
+      <section className="py-12 lg:py-16">
+        <div className="container-site">
+          <SectionTitle>Special Deals</SectionTitle>
+          <div className="grid gap-6 lg:grid-cols-12">
+            <div className="flex flex-col gap-6 lg:col-span-7">
+              <div className="relative overflow-hidden rounded-lg">
+                <Image
+                  src="/images/template/bgs3.jpg"
+                  alt="Best products deal"
+                  width={690}
+                  height={310}
+                  className="h-auto w-full"
+                />
+                <div className="absolute right-[5%] top-[5%] flex h-[80px] w-[80px] flex-col items-center justify-center rounded-full bg-[#3c43a4] md:h-[100px] md:w-[100px]">
+                  <h5 className="text-[1.2em] leading-tight text-white">
+                    30%
+                    <span className="block">Off/-</span>
+                  </h5>
+                </div>
+                <div className="absolute left-[10%] top-1/2 -translate-y-1/2">
+                  <h4 className="text-[1.5em] font-bold uppercase leading-tight text-white md:text-[2em]">
+                    We Offer <span className="block pl-4">Best Products</span>
+                  </h4>
+                </div>
+              </div>
+              <div className="relative overflow-hidden rounded-lg">
+                <Image
+                  src="/images/template/bgs5.jpg"
+                  alt="Best store for groceries"
+                  width={690}
+                  height={385}
+                  className="h-auto w-full"
+                />
+                <div className="absolute left-[10%] top-1/2 -translate-y-1/2">
+                  <h4 className="text-[1.5em] font-bold uppercase leading-tight text-white md:text-[2em]">
+                    Best Store <span className="block pl-4">For Groceries</span>
+                  </h4>
+                </div>
+              </div>
+            </div>
+            <div className="relative overflow-hidden rounded-lg lg:col-span-5">
+              <Image
+                src="/images/template/bgs4.jpg"
+                alt="Big deals"
+                width={400}
+                height={600}
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute left-[20%] top-[8%]">
+                <h4 className="text-[2em] uppercase leading-tight text-white">
+                  Big <span className="font-bold">Deals</span>
+                </h4>
+                <h5 className="mt-2 text-[2em] font-extrabold uppercase leading-tight text-primary-500">
+                  save up{" "}
+                  <span className="block pl-8 font-light text-white">to</span>
+                  30%
+                </h5>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* top products */}
+      <section className="py-12 lg:py-16">
+        <div className="container-site">
+          <SectionTitle>Top Products</SectionTitle>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+            {topProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                align="center"
+                portrait
+                showBadge
+              />
             ))}
           </div>
         </div>
       </section>
 
-      {/* features */}
-      <section className="mx-auto max-w-7xl px-4 py-16">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {features.map((feature) => (
-            <div
-              key={feature.title}
-              className="flex items-start gap-4 rounded-xl border border-gray-100 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-navy-800"
-            >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary-50 text-secondary-600 dark:bg-navy-700 dark:text-secondary-300">
-                <feature.icon className="h-6 w-6" />
-              </span>
-              <div>
-                <h3 className="font-bold text-gray-900 dark:text-white">
-                  {feature.title}
-                </h3>
-                <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                  {feature.text}
-                </p>
-              </div>
-            </div>
-          ))}
+      {/* top brands */}
+      <section className="py-12 lg:py-16">
+        <div className="container-site">
+          <SectionTitle>Top Brands</SectionTitle>
+          <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
+            {brands.map((brand) => (
+              <Image
+                key={brand}
+                src={`/images/template/${brand}.png`}
+                alt="Company logo"
+                width={200}
+                height={85}
+                className="h-[60px] w-auto object-contain opacity-90"
+              />
+            ))}
+          </div>
         </div>
       </section>
     </>

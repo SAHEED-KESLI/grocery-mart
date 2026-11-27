@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { products, CATEGORIES, type Category } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
@@ -8,11 +10,23 @@ import ProductCard from "@/components/ProductCard";
 type Sort = "featured" | "price-asc" | "price-desc" | "rating";
 
 const sortLabels: Record<Sort, string> = {
-  featured: "Featured",
-  "price-asc": "Price: Low to High",
-  "price-desc": "Price: High to Low",
-  rating: "Rating",
+  featured: "Default sorting",
+  "price-asc": "Sort by price: low to high",
+  "price-desc": "Sort by price: high to low",
+  rating: "Sort by average rating",
 };
+
+const BRANDS = Array.from(new Set(products.map((p) => p.brand)));
+
+const PRICE_RANGES: { label: string; test: (price: number) => boolean }[] = [
+  { label: "Below ₦ 1,000", test: (price) => price < 1000 },
+  { label: "₦ 1,000 - 5,000", test: (price) => price >= 1000 && price <= 5000 },
+  {
+    label: "₦ 5,000 - 10,000",
+    test: (price) => price > 5000 && price <= 10000,
+  },
+  { label: "Above ₦ 10,000", test: (price) => price > 10000 },
+];
 
 function isCategory(value: string): value is Category {
   return (CATEGORIES as string[]).includes(value);
@@ -42,7 +56,14 @@ function ShopBrowser({
 }) {
   const [query, setQuery] = useState(initialSearch);
   const [category, setCategory] = useState<Category | "All">(initialCategory);
+  const [brands, setBrands] = useState<string[]>([]);
+  const [priceRanges, setPriceRanges] = useState<string[]>([]);
   const [sort, setSort] = useState<Sort>("featured");
+
+  const toggle = (list: string[], value: string) =>
+    list.includes(value)
+      ? list.filter((item) => item !== value)
+      : [...list, value];
 
   const filtered = useMemo(() => {
     let list = products.filter((product) => {
@@ -51,7 +72,15 @@ function ShopBrowser({
         .includes(query.trim().toLowerCase());
       const matchesCategory =
         category === "All" || product.category === category;
-      return matchesQuery && matchesCategory;
+      const matchesBrand = brands.length === 0 || brands.includes(product.brand);
+      const matchesPrice =
+        priceRanges.length === 0 ||
+        priceRanges.some(
+          (label) =>
+            PRICE_RANGES.find((r) => r.label === label)?.test(product.price) ??
+            false,
+        );
+      return matchesQuery && matchesCategory && matchesBrand && matchesPrice;
     });
 
     if (sort === "price-asc") {
@@ -63,79 +92,199 @@ function ShopBrowser({
     }
 
     return list;
-  }, [query, category, sort]);
+  }, [query, category, brands, priceRanges, sort]);
+
+  const selectCategory = (value: Category | "All") => setCategory(value);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12">
-      <h1 className="text-3xl font-extrabold text-gray-900 md:text-4xl dark:text-white">
-        Shop All Groceries
-      </h1>
-      <p className="mt-2 text-gray-500 dark:text-gray-400">
-        {filtered.length} product{filtered.length === 1 ? "" : "s"} available
-      </p>
+    <div className="py-12 lg:py-16">
+      <div className="container-site">
+        <div className="grid gap-10 lg:grid-cols-12">
+          {/* sidebar */}
+          <aside className="lg:col-span-4">
+            <div className="mx-auto max-w-[340px]">
+              {/* categories */}
+              <div className="mb-8">
+                <h3 className="relative mb-4 pl-[2em] text-[1.3em] before:absolute before:left-0 before:top-1/2 before:h-px before:w-[14%] before:bg-[#3c43a4]">
+                  Categories
+                </h3>
+                <div className="mx-auto w-[70%] border border-[#e1e1e1] px-6 py-6 dark:border-white/15">
+                  <ul className="space-y-4">
+                    <li>
+                      <button
+                        type="button"
+                        onClick={() => selectCategory("All")}
+                        className={`text-[15px] capitalize transition-colors hover:text-[#212121] ${
+                          category === "All"
+                            ? "font-semibold text-primary-500"
+                            : "text-[#060606] dark:text-white"
+                        }`}
+                      >
+                        All Products
+                      </button>
+                    </li>
+                    {CATEGORIES.map((cat) => (
+                      <li key={cat}>
+                        <button
+                          type="button"
+                          onClick={() => selectCategory(cat)}
+                          className={`text-[15px] capitalize transition-colors hover:text-[#212121] ${
+                            category === cat
+                              ? "font-semibold text-primary-500"
+                              : "text-[#060606] dark:text-white"
+                          }`}
+                        >
+                          {cat}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
 
-      {/* controls */}
-      <div className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap gap-2">
-          <button
-            onClick={() => setCategory("All")}
-            className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${
-              category === "All"
-                ? "bg-primary-500 text-white"
-                : "bg-gray-100 text-gray-700 hover:bg-secondary-100 dark:bg-navy-800 dark:text-gray-200"
-            }`}
-          >
-            All
-          </button>
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setCategory(cat)}
-              className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${
-                category === cat
-                  ? "bg-primary-500 text-white"
-                  : "bg-gray-100 text-gray-700 hover:bg-secondary-100 dark:bg-navy-800 dark:text-gray-200"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
+              {/* brand */}
+              <div className="mb-8">
+                <h3 className="relative mb-4 pl-[2em] text-[1.3em] before:absolute before:left-0 before:top-1/2 before:h-px before:w-[14%] before:bg-[#3c43a4]">
+                  Brand
+                </h3>
+                <div className="mx-auto w-[70%] border border-[#e1e1e1] px-6 py-6 dark:border-white/15">
+                  <ul className="space-y-4">
+                    {BRANDS.map((brand) => (
+                      <li key={brand}>
+                        <label className="flex cursor-pointer items-center gap-2 text-[15px] text-[#060606] dark:text-white">
+                          <input
+                            type="checkbox"
+                            checked={brands.includes(brand)}
+                            onChange={() => setBrands((b) => toggle(b, brand))}
+                            className="h-3.5 w-3.5 accent-primary-500"
+                          />
+                          {brand}
+                        </label>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
 
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search products…"
-            className="rounded-full border border-gray-200 bg-white px-4 py-2 text-sm outline-none focus:border-secondary-600 dark:border-white/15 dark:bg-navy-800 dark:text-gray-100"
-          />
-          <select
-            value={sort}
-            onChange={(event) => setSort(event.target.value as Sort)}
-            className="rounded-full border border-gray-200 bg-white px-4 py-2 text-sm outline-none focus:border-secondary-600 dark:border-white/15 dark:bg-navy-800 dark:text-gray-100"
-          >
-            {(Object.keys(sortLabels) as Sort[]).map((value) => (
-              <option key={value} value={value}>
-                {sortLabels[value]}
-              </option>
-            ))}
-          </select>
+              {/* price */}
+              <div>
+                <h3 className="relative mb-4 pl-[2em] text-[1.3em] before:absolute before:left-0 before:top-1/2 before:h-px before:w-[14%] before:bg-[#3c43a4]">
+                  Price
+                </h3>
+                <div className="mx-auto w-[70%] border border-[#e1e1e1] px-6 py-6 dark:border-white/15">
+                  <ul className="space-y-4">
+                    {PRICE_RANGES.map((range) => (
+                      <li key={range.label}>
+                        <label className="flex cursor-pointer items-center gap-2 text-[15px] text-[#060606] dark:text-white">
+                          <input
+                            type="checkbox"
+                            checked={priceRanges.includes(range.label)}
+                            onChange={() =>
+                              setPriceRanges((r) => toggle(r, range.label))
+                            }
+                            className="h-3.5 w-3.5 accent-primary-500"
+                          />
+                          {range.label}
+                        </label>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          {/* results */}
+          <div className="lg:col-span-8">
+            {/* promo banners */}
+            <div className="grid gap-6 sm:grid-cols-2">
+              <Link
+                href="/shop?category=Vegetables"
+                className="relative overflow-hidden rounded-lg"
+              >
+                <Image
+                  src="/images/template/pbg1.jpg"
+                  alt="Best price on vegetables"
+                  width={380}
+                  height={254}
+                  className="h-auto w-full"
+                />
+                <div className="absolute right-[10%] top-1/4 text-right">
+                  <h3 className="text-[1.25em] leading-snug text-white">
+                    Best
+                    <span className="block">Price</span> on Vegetables
+                  </h3>
+                </div>
+              </Link>
+              <Link
+                href="/shop"
+                className="relative overflow-hidden rounded-lg"
+              >
+                <Image
+                  src="/images/template/pbg2.jpg"
+                  alt="Best deals for new products"
+                  width={380}
+                  height={254}
+                  className="h-auto w-full"
+                />
+                <div className="absolute left-[18%] top-1/4">
+                  <h3 className="text-[1.25em] leading-snug text-white">
+                    Best Deals <span className="block">For New</span> Products
+                  </h3>
+                </div>
+              </Link>
+            </div>
+
+            {/* results bar */}
+            <div className="mb-6 mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-[1.1em] font-medium text-[#060606] dark:text-white">
+                Showing Results: {filtered.length}
+              </p>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder="Search products…"
+                  aria-label="Search products"
+                  className="rounded-md border border-[#e1e1e1] bg-white px-3 py-2 text-sm outline-none focus:border-secondary-600 dark:border-white/15 dark:bg-navy-800 dark:text-gray-100"
+                />
+                <select
+                  value={sort}
+                  onChange={(event) => setSort(event.target.value as Sort)}
+                  aria-label="Sort products"
+                  className="rounded-md border border-[#e1e1e1] bg-white px-3 py-2 text-sm text-[#060606] outline-none focus:border-secondary-600 dark:border-white/15 dark:bg-navy-800 dark:text-gray-100"
+                >
+                  {(Object.keys(sortLabels) as Sort[]).map((value) => (
+                    <option key={value} value={value}>
+                      {sortLabels[value]}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* grid */}
+            {filtered.length === 0 ? (
+              <p className="py-20 text-center text-[#999] dark:text-gray-400">
+                No products found. Try a different search or filter.
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
+                {filtered.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    align="center"
+                    portrait
+                    showBadge
+                  />
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
-
-      {/* grid */}
-      {filtered.length === 0 ? (
-        <p className="py-20 text-center text-gray-500 dark:text-gray-400">
-          No products found. Try a different search or category.
-        </p>
-      ) : (
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filtered.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      )}
     </div>
   );
 }
