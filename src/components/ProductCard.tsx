@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { Eye } from "lucide-react";
 import type { Product } from "@/data/products";
 import { formatNaira } from "@/lib/format";
 import { useCart } from "@/context/CartContext";
@@ -48,13 +49,24 @@ export default function ProductCard({
           sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 280px"
           className="object-contain transition-transform duration-500 group-hover:scale-105"
         />
+
+        {/* Template hover animation: dark veil sweeps in and the eye slides down. */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 flex translate-x-[460px] -translate-y-[100px] rotate-180 items-center justify-center bg-black/25 opacity-0 transition-all delay-[400ms] duration-200 ease-in-out group-hover:translate-x-0 group-hover:translate-y-0 group-hover:rotate-0 group-hover:opacity-100 group-hover:delay-0"
+        >
+          <span className="flex h-9 w-9 -translate-y-[200px] items-center justify-center bg-white text-[#212121] transition-transform duration-200 ease-in-out group-hover:translate-y-0 group-hover:delay-300">
+            <Eye className="h-4 w-4" />
+          </span>
+        </span>
+
         {showBadge && product.isOnSale && (
-          <span className="absolute right-[5%] top-[5%] flex h-12 w-12 items-center justify-center rounded-full bg-secondary-500 text-[11px] font-semibold text-white">
+          <span className="absolute right-[5%] top-[5%] z-20 flex h-12 w-12 items-center justify-center rounded-full bg-secondary-500 text-[11px] font-semibold text-white">
             New
           </span>
         )}
         {outOfStock && (
-          <span className="absolute inset-x-0 bottom-0 bg-black/60 py-1 text-center text-xs font-semibold text-white">
+          <span className="absolute inset-x-0 bottom-0 z-20 bg-black/60 py-1 text-center text-xs font-semibold text-white">
             Out of stock
           </span>
         )}
