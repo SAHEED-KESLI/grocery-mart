@@ -1,3 +1,7 @@
+// Vercel redeployment trigger: this commit forces Vercel to rebuild and pick up
+// the updated DATABASE_URL environment variable so the app connects to the
+// production database. Update DATABASE_URL in Vercel project settings before
+// redeploying.
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
