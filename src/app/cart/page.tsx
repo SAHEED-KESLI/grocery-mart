@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Minus, Plus, Trash2, ShoppingBag } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+import { useEffect } from "react";
 import { formatNaira } from "@/lib/format";
 import PageBanner from "@/components/PageBanner";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -18,12 +19,19 @@ export default function CartPage() {
   const delivery = totalPrice > FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
   const total = totalPrice + delivery;
 
+  useEffect(() => {
+    const element = document.getElementById("cart-section");
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [cart.length]);
+
   return (
     <>
       <PageBanner>Shopping Cart</PageBanner>
       <Breadcrumb current="Shopping Cart" />
 
-      <div className="py-12 lg:py-16">
+      <div className="py-12 lg:py-16" id="cart-section">
         <div className="container-site">
           {cart.length === 0 ? (
             <div className="py-16 text-center">

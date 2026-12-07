@@ -12,11 +12,11 @@ import NavbarMegaMenu from "@/components/NavbarMegaMenu";
 import NavbarMobileMenu from "@/components/NavbarMobileMenu";
 
 const pages = [
-  { label: "About Us", href: "/about" },
-  { label: "FAQ's", href: "/faq" },
-  { label: "Shopping Cart", href: "/cart" },
-  { label: "Checkout", href: "/checkout" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "About Us", href: "/about#about" },
+  { label: "FAQ's", href: "/faq#faq" },
+  { label: "Shopping Cart", href: "/cart#cart" },
+  { label: "Checkout", href: "/checkout#order" },
+  { label: "Contact Us", href: "/contact#contact" },
 ];
 
 export default function Navbar() {

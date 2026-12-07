@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, useEffect } from "react";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
@@ -31,6 +31,13 @@ export default function CheckoutPage() {
   const delivery = totalPrice > FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
   const total = totalPrice + delivery;
 
+  useEffect(() => {
+    const element = document.getElementById("order-section");
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [orderNumber]);
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const number = `GM-${Math.floor(100000 + Math.random() * 900000)}`;
@@ -46,7 +53,7 @@ export default function CheckoutPage() {
       <div className="py-12 lg:py-16">
         <div className="container-site">
           {orderNumber ? (
-            <div className="py-16 text-center">
+            <div className="py-16 text-center" id="order-section">
               <CheckCircle2 className="mx-auto h-16 w-16 text-primary-500" />
               <h1 className="mt-4 text-3xl font-bold text-[#060606] dark:text-white">
                 Thank you! Your order is on the way
