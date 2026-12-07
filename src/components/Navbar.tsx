@@ -61,16 +61,6 @@ export default function Navbar() {
 
           <div className="flex items-center justify-end gap-4 sm:gap-6">
             <NavbarSearch />
-            <Link
-              href="/cart"
-              aria-label={`Cart (${totalItems} items)`}
-              className="relative flex h-[50px] w-[50px] items-center justify-center rounded-full bg-primary-500/10 text-primary-500 transition-colors hover:bg-primary-500 hover:text-white"
-            >
-              <ShoppingBag className="h-5 w-5" />
-              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary-500 px-1 text-[11px] font-bold text-white">
-                {totalItems}
-              </span>
-            </Link>
           </div>
         </div>
       </div>
@@ -153,18 +143,35 @@ export default function Navbar() {
             </li>
           </ul>
 
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-            className="absolute right-[15px] top-1/2 -translate-y-1/2 text-white transition-opacity hover:opacity-70"
-          >
-            {theme === "dark" ? (
-              <Sun className="h-[18px] w-[18px]" />
-            ) : (
-              <Moon className="h-[18px] w-[18px]" />
-            )}
-          </button>
+          <div className="absolute right-[15px] top-1/2 flex -translate-y-1/2 items-center gap-1 sm:gap-2">
+            <Link
+              href="/cart"
+              aria-label={`Shopping cart (${totalItems} ${
+                totalItems === 1 ? "item" : "items"
+              })`}
+              className="relative flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors hover:bg-white/15"
+            >
+              <ShoppingBag className="h-[19px] w-[19px]" />
+              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[11px] font-bold leading-none text-secondary-700 ring-2 ring-secondary-600">
+                {totalItems > 99 ? "99+" : totalItems}
+              </span>
+            </Link>
+
+            <span aria-hidden="true" className="h-5 w-px bg-white/25" />
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors hover:bg-white/15"
+            >
+              {theme === "dark" ? (
+                <Sun className="h-[18px] w-[18px]" />
+              ) : (
+                <Moon className="h-[18px] w-[18px]" />
+              )}
+            </button>
+          </div>
         </div>
 
         <NavbarMobileMenu open={open} setOpen={setOpen} />
