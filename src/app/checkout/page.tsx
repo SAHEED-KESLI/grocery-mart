@@ -27,9 +27,15 @@ export default function CheckoutPage() {
   const [address, setAddress] = useState("");
   const [payment, setPayment] = useState<PaymentMethod>("Cash on Delivery");
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
+  const [showDelivery, setShowDelivery] = useState(false);
 
   const delivery = totalPrice > FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
   const total = totalPrice + delivery;
+
+  // Show delivery charge only after address is entered
+  useEffect(() => {
+    setShowDelivery(!!address.trim());
+  }, [address]);
 
   useEffect(() => {
     const element = document.getElementById("order-section");
@@ -180,12 +186,14 @@ export default function CheckoutPage() {
                       {formatNaira(totalPrice)}
                     </dd>
                   </div>
-                  <div className="flex justify-between">
-                    <dt className="text-[#999] dark:text-gray-400">Delivery</dt>
-                    <dd className="font-semibold text-[#060606] dark:text-white">
-                      {delivery === 0 ? "Free" : formatNaira(delivery)}
-                    </dd>
-                  </div>
+                  {showDelivery && (
+                    <div className="flex justify-between">
+                      <dt className="text-[#999] dark:text-gray-400">Delivery</dt>
+                      <dd className="font-semibold text-[#060606] dark:text-white">
+                        {delivery === 0 ? "Free" : formatNaira(delivery)}
+                      </dd>
+                    </div>
+                  )}
                   <div className="flex justify-between border-t border-[#e1e1e1] pt-3 text-base dark:border-white/15">
                     <dt className="font-bold text-[#060606] dark:text-white">
                       Total

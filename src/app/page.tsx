@@ -114,11 +114,11 @@ export default function HomePage() {
                   height={310}
                   className="h-auto w-full"
                 />
-                <div className="absolute right-[5%] top-[5%] flex h-[80px] w-[80px] flex-col items-center justify-center rounded-full bg-secondary-500 md:h-[100px] md:w-[100px]">
-                  <h5 className="text-[1.2em] leading-tight text-white">
+                <div className="absolute right-[5%] top-[5%] flex h-[100px] w-[100px] flex-col items-center justify-center rounded-full bg-secondary-500">
+                  <h4 className="text-[1.5em] font-bold leading-tight text-white">
                     30%
                     <span className="block">Off/-</span>
-                  </h5>
+                  </h4>
                 </div>
                 <div className="absolute left-[10%] top-1/2 -translate-y-1/2">
                   <h4 className="text-[1.5em] font-bold uppercase leading-tight text-white md:text-[2em]">
@@ -153,11 +153,14 @@ export default function HomePage() {
                 <h4 className="text-[2em] uppercase leading-tight text-white">
                   Big <span className="font-bold">Deals</span>
                 </h4>
-                <h5 className="mt-2 text-[2em] font-extrabold uppercase leading-tight text-primary-500">
-                  save up{" "}
-                  <span className="block pl-8 font-light text-white">to</span>
-                  30%
-                </h5>
+                <div className="mt-4 text-right">
+                  <h4 className="text-[1.75em] font-bold text-primary-500">
+                    save up to
+                  </h4>
+                  <h5 className="text-[2.5em] font-extrabold uppercase leading-tight text-primary-500">
+                    30%
+                  </h5>
+                </div>
               </div>
             </div>
           </div>

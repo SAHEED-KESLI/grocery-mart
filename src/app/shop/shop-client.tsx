@@ -196,44 +196,46 @@ function ShopBrowser({
 
           {/* results */}
           <div className="lg:col-span-8">
-            {/* promo banners */}
-            <div className="grid gap-6 sm:grid-cols-2">
+            {/* promo banners - smaller and repositioned below products */}
+          <div className="mt-8 max-w-full">
+            <div className="grid gap-4 sm:grid-cols-2 max-w-md">
               <Link
                 href="/shop?category=Vegetables"
-                className="relative overflow-hidden rounded-lg"
+                className="relative overflow-hidden rounded-sm"
               >
                 <Image
                   src="/images/template/pbg1.jpg"
                   alt="Best price on vegetables"
-                  width={380}
-                  height={254}
-                  className="h-auto w-full"
+                  width={300}
+                  height={200}
+                  className="h-auto w-full rounded-sm"
                 />
-                <div className="absolute right-[10%] top-1/4 text-right">
-                  <h3 className="text-[1.25em] leading-snug text-white">
+                <div className="absolute bottom-[5%] left-0 right-0 px-2 text-center">
+                  <h4 className="text-sm leading-snug text-white">
                     Best
                     <span className="block">Price</span> on Vegetables
-                  </h3>
+                  </h4>
                 </div>
               </Link>
               <Link
                 href="/shop"
-                className="relative overflow-hidden rounded-lg"
+                className="relative overflow-hidden rounded-sm"
               >
                 <Image
                   src="/images/template/pbg2.jpg"
                   alt="Best deals for new products"
-                  width={380}
-                  height={254}
-                  className="h-auto w-full"
+                  width={300}
+                  height={200}
+                  className="h-auto w-full rounded-sm"
                 />
-                <div className="absolute left-[18%] top-1/4">
-                  <h3 className="text-[1.25em] leading-snug text-white">
+                <div className="absolute bottom-[5%] left-0 right-0 px-2 text-center">
+                  <h4 className="text-sm leading-snug text-white">
                     Best Deals <span className="block">For New</span> Products
-                  </h3>
+                  </h4>
                 </div>
               </Link>
             </div>
+          </div>
 
             {/* results bar */}
             <div className="mb-6 mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
