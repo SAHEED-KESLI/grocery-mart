@@ -27,15 +27,13 @@ export default function CheckoutPage() {
   const [address, setAddress] = useState("");
   const [payment, setPayment] = useState<PaymentMethod>("Cash on Delivery");
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
-  const [showDelivery, setShowDelivery] = useState(false);
+
+  // Show delivery charge only after an address has been entered.
+  const showDelivery = address.trim().length > 0;
 
   const delivery = totalPrice > FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
-  const total = totalPrice + delivery;
-
-  // Show delivery charge only after address is entered
-  useEffect(() => {
-    setShowDelivery(!!address.trim());
-  }, [address]);
+  // Delivery is only factored into the total once an address has been entered.
+  const total = showDelivery ? totalPrice + delivery : totalPrice;
 
   useEffect(() => {
     const element = document.getElementById("order-section");

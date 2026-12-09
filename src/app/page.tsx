@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Play } from "lucide-react";
 import { products } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 import HomeProductTabs from "@/components/HomeProductTabs";
@@ -44,7 +43,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* banner-bottom: video + category tabs */}
+      {/* banner-bottom: promo image + category tabs */}
       <section className="py-12 lg:py-24">
         <div className="container-site">
           <div className="grid items-center gap-10 lg:grid-cols-12">
@@ -52,22 +51,11 @@ export default function HomePage() {
               <div className="relative overflow-hidden rounded-lg">
                 <Image
                   src="/images/template/image1.jpg"
-                  alt="Grocery Mart video"
+                  alt="Fresh groceries at Grocery Mart"
                   width={640}
                   height={640}
                   className="h-auto w-full object-cover"
                 />
-                <a
-                  href="https://player.vimeo.com/video/106183791?h=b24e6f79f8"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Play video"
-                  className="absolute inset-0 grid place-items-center"
-                >
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/95 text-primary-500 shadow-lg transition-transform hover:scale-110">
-                    <Play className="ml-0.5 h-6 w-6 fill-current" />
-                  </span>
-                </a>
               </div>
             </div>
             <div className="lg:col-span-7">

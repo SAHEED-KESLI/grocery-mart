@@ -4,16 +4,17 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
+import { SlidersHorizontal, X } from "lucide-react";
 import { products, CATEGORIES, type Category } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 
-type Sort = "featured" | "price-asc" | "price-desc" | "rating";
+type Sort = "featured" | "rating" | "price-asc" | "price-desc";
 
 const sortLabels: Record<Sort, string> = {
-  featured: "Default sorting",
-  "price-asc": "Sort by price: low to high",
-  "price-desc": "Sort by price: high to low",
-  rating: "Sort by average rating",
+  featured: "Featured",
+  rating: "Best Rating",
+  "price-asc": "Price: Low to High",
+  "price-desc": "Price: High to Low",
 };
 
 const BRANDS = Array.from(new Set(products.map((p) => p.brand)));
@@ -59,6 +60,7 @@ function ShopBrowser({
   const [brands, setBrands] = useState<string[]>([]);
   const [priceRanges, setPriceRanges] = useState<string[]>([]);
   const [sort, setSort] = useState<Sort>("featured");
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const toggle = (list: string[], value: string) =>
     list.includes(value)
@@ -96,19 +98,25 @@ function ShopBrowser({
 
   const selectCategory = (value: Category | "All") => setCategory(value);
 
+  const activeFilterCount = brands.length + priceRanges.length;
+
+  const clearFilters = () => {
+    setBrands([]);
+    setPriceRanges([]);
+  };
+
   return (
     <div className="py-12 lg:py-16">
       <div className="container-site">
         <div className="grid gap-10 lg:grid-cols-12">
-          {/* sidebar */}
-          <aside className="lg:col-span-4">
-            <div className="mx-auto max-w-[340px]">
-              {/* categories */}
+          {/* sidebar: categories only */}
+          <aside className="lg:col-span-3">
+            <div className="mx-auto max-w-[300px]">
               <div className="mb-8">
                 <h3 className="relative mb-4 pl-[2em] text-[1.3em] before:absolute before:left-0 before:top-1/2 before:h-px before:w-[14%] before:bg-secondary-500">
                   Categories
                 </h3>
-                <div className="mx-auto w-[70%] border border-[#e1e1e1] px-6 py-6 dark:border-white/15">
+                <div className="mx-auto w-full border border-[#e1e1e1] px-6 py-6 dark:border-white/15">
                   <ul className="space-y-4">
                     <li>
                       <button
@@ -141,104 +149,13 @@ function ShopBrowser({
                   </ul>
                 </div>
               </div>
-
-              {/* brand */}
-              <div className="mb-8">
-                <h3 className="relative mb-4 pl-[2em] text-[1.3em] before:absolute before:left-0 before:top-1/2 before:h-px before:w-[14%] before:bg-secondary-500">
-                  Brand
-                </h3>
-                <div className="mx-auto w-[70%] border border-[#e1e1e1] px-6 py-6 dark:border-white/15">
-                  <ul className="space-y-4">
-                    {BRANDS.map((brand) => (
-                      <li key={brand}>
-                        <label className="flex cursor-pointer items-center gap-2 text-[15px] text-[#060606] dark:text-white">
-                          <input
-                            type="checkbox"
-                            checked={brands.includes(brand)}
-                            onChange={() => setBrands((b) => toggle(b, brand))}
-                            className="h-3.5 w-3.5 accent-primary-500"
-                          />
-                          {brand}
-                        </label>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              {/* price */}
-              <div>
-                <h3 className="relative mb-4 pl-[2em] text-[1.3em] before:absolute before:left-0 before:top-1/2 before:h-px before:w-[14%] before:bg-secondary-500">
-                  Price
-                </h3>
-                <div className="mx-auto w-[70%] border border-[#e1e1e1] px-6 py-6 dark:border-white/15">
-                  <ul className="space-y-4">
-                    {PRICE_RANGES.map((range) => (
-                      <li key={range.label}>
-                        <label className="flex cursor-pointer items-center gap-2 text-[15px] text-[#060606] dark:text-white">
-                          <input
-                            type="checkbox"
-                            checked={priceRanges.includes(range.label)}
-                            onChange={() =>
-                              setPriceRanges((r) => toggle(r, range.label))
-                            }
-                            className="h-3.5 w-3.5 accent-primary-500"
-                          />
-                          {range.label}
-                        </label>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
             </div>
           </aside>
 
           {/* results */}
-          <div className="lg:col-span-8">
-            {/* promo banners - smaller and repositioned below products */}
-          <div className="mt-8 max-w-full">
-            <div className="grid gap-4 sm:grid-cols-2 max-w-md">
-              <Link
-                href="/shop?category=Vegetables"
-                className="relative overflow-hidden rounded-sm"
-              >
-                <Image
-                  src="/images/template/pbg1.jpg"
-                  alt="Best price on vegetables"
-                  width={300}
-                  height={200}
-                  className="h-auto w-full rounded-sm"
-                />
-                <div className="absolute bottom-[5%] left-0 right-0 px-2 text-center">
-                  <h4 className="text-sm leading-snug text-white">
-                    Best
-                    <span className="block">Price</span> on Vegetables
-                  </h4>
-                </div>
-              </Link>
-              <Link
-                href="/shop"
-                className="relative overflow-hidden rounded-sm"
-              >
-                <Image
-                  src="/images/template/pbg2.jpg"
-                  alt="Best deals for new products"
-                  width={300}
-                  height={200}
-                  className="h-auto w-full rounded-sm"
-                />
-                <div className="absolute bottom-[5%] left-0 right-0 px-2 text-center">
-                  <h4 className="text-sm leading-snug text-white">
-                    Best Deals <span className="block">For New</span> Products
-                  </h4>
-                </div>
-              </Link>
-            </div>
-          </div>
-
+          <div className="lg:col-span-9">
             {/* results bar */}
-            <div className="mb-6 mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-[1.1em] font-medium text-[#060606] dark:text-white">
                 Showing Results: {filtered.length}
               </p>
@@ -251,6 +168,19 @@ function ShopBrowser({
                   aria-label="Search products"
                   className="rounded-md border border-[#e1e1e1] bg-white px-3 py-2 text-sm outline-none focus:border-secondary-600 dark:border-white/15 dark:bg-navy-800 dark:text-gray-100"
                 />
+                <button
+                  type="button"
+                  onClick={() => setFiltersOpen(true)}
+                  className="inline-flex items-center justify-center gap-2 rounded-md border border-[#e1e1e1] bg-white px-3 py-2 text-sm text-[#060606] outline-none transition-colors hover:border-secondary-600 dark:border-white/15 dark:bg-navy-800 dark:text-gray-100"
+                >
+                  <SlidersHorizontal className="h-4 w-4" />
+                  Filter
+                  {activeFilterCount > 0 && (
+                    <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary-500 px-1 text-xs font-semibold text-white">
+                      {activeFilterCount}
+                    </span>
+                  )}
+                </button>
                 <select
                   value={sort}
                   onChange={(event) => setSort(event.target.value as Sort)}
@@ -265,6 +195,41 @@ function ShopBrowser({
                 </select>
               </div>
             </div>
+
+            {/* active filter chips */}
+            {(brands.length > 0 || priceRanges.length > 0) && (
+              <div className="mb-6 flex flex-wrap items-center gap-2">
+                {brands.map((brand) => (
+                  <button
+                    key={brand}
+                    type="button"
+                    onClick={() => setBrands((b) => toggle(b, brand))}
+                    className="inline-flex items-center gap-1 rounded-full border border-[#e1e1e1] px-3 py-1 text-xs text-[#060606] hover:border-secondary-500 dark:border-white/15 dark:text-gray-100"
+                  >
+                    {brand}
+                    <X className="h-3 w-3" />
+                  </button>
+                ))}
+                {priceRanges.map((range) => (
+                  <button
+                    key={range}
+                    type="button"
+                    onClick={() => setPriceRanges((r) => toggle(r, range))}
+                    className="inline-flex items-center gap-1 rounded-full border border-[#e1e1e1] px-3 py-1 text-xs text-[#060606] hover:border-secondary-500 dark:border-white/15 dark:text-gray-100"
+                  >
+                    {range}
+                    <X className="h-3 w-3" />
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="text-xs font-semibold text-primary-500 hover:text-secondary-600"
+                >
+                  Clear all
+                </button>
+              </div>
+            )}
 
             {/* grid */}
             {filtered.length === 0 ? (
@@ -284,7 +249,159 @@ function ShopBrowser({
                 ))}
               </div>
             )}
+
+            {/* promo banners - below the products so they don't block the listing */}
+            <div className="mt-12">
+              <div className="grid max-w-md gap-4 sm:grid-cols-2">
+                <Link
+                  href="/shop?category=Vegetables"
+                  className="relative overflow-hidden rounded-sm"
+                >
+                  <Image
+                    src="/images/template/pbg1.jpg"
+                    alt="Best price on vegetables"
+                    width={300}
+                    height={200}
+                    className="h-auto w-full rounded-sm"
+                  />
+                  <div className="absolute bottom-[5%] left-0 right-0 px-2 text-center">
+                    <h4 className="text-sm leading-snug text-white">
+                      Best
+                      <span className="block">Price</span> on Vegetables
+                    </h4>
+                  </div>
+                </Link>
+                <Link
+                  href="/shop"
+                  className="relative overflow-hidden rounded-sm"
+                >
+                  <Image
+                    src="/images/template/pbg2.jpg"
+                    alt="Best deals for new products"
+                    width={300}
+                    height={200}
+                    className="h-auto w-full rounded-sm"
+                  />
+                  <div className="absolute bottom-[5%] left-0 right-0 px-2 text-center">
+                    <h4 className="text-sm leading-snug text-white">
+                      Best Deals <span className="block">For New</span> Products
+                    </h4>
+                  </div>
+                </Link>
+              </div>
+            </div>
           </div>
+        </div>
+      </div>
+
+      {/* filter modal */}
+      {filtersOpen && (
+        <FilterPanel
+          brands={brands}
+          priceRanges={priceRanges}
+          onToggleBrand={(brand) => setBrands((b) => toggle(b, brand))}
+          onTogglePrice={(range) => setPriceRanges((r) => toggle(r, range))}
+          onClear={clearFilters}
+          onClose={() => setFiltersOpen(false)}
+        />
+      )}
+    </div>
+  );
+}
+
+function FilterPanel({
+  brands,
+  priceRanges,
+  onToggleBrand,
+  onTogglePrice,
+  onClear,
+  onClose,
+}: {
+  brands: string[];
+  priceRanges: string[];
+  onToggleBrand: (brand: string) => void;
+  onTogglePrice: (range: string) => void;
+  onClear: () => void;
+  onClose: () => void;
+}) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
+      <div
+        className="absolute inset-0 bg-black/50"
+        onClick={onClose}
+        aria-hidden="true"
+      />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Product filters"
+        className="relative z-10 max-h-[85vh] w-full overflow-y-auto rounded-t-xl bg-white p-6 dark:bg-navy-900 sm:max-w-md sm:rounded-xl"
+      >
+        <div className="mb-6 flex items-center justify-between">
+          <h2 className="text-xl font-semibold text-[#060606] dark:text-white">
+            Filters
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close filters"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-[#060606] transition-colors hover:bg-[#f4f4f4] dark:text-white dark:hover:bg-navy-800"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        {/* brand */}
+        <div className="mb-8">
+          <h3 className="mb-4 text-[1.1em] font-semibold text-[#060606] dark:text-white">
+            Brand
+          </h3>
+          <ul className="space-y-3">
+            {BRANDS.map((brand) => (
+              <li key={brand}>
+                <label className="flex cursor-pointer items-center gap-2 text-[15px] text-[#060606] dark:text-white">
+                  <input
+                    type="checkbox"
+                    checked={brands.includes(brand)}
+                    onChange={() => onToggleBrand(brand)}
+                    className="h-4 w-4 accent-primary-500"
+                  />
+                  {brand}
+                </label>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* price */}
+        <div className="mb-8">
+          <h3 className="mb-4 text-[1.1em] font-semibold text-[#060606] dark:text-white">
+            Price
+          </h3>
+          <ul className="space-y-3">
+            {PRICE_RANGES.map((range) => (
+              <li key={range.label}>
+                <label className="flex cursor-pointer items-center gap-2 text-[15px] text-[#060606] dark:text-white">
+                  <input
+                    type="checkbox"
+                    checked={priceRanges.includes(range.label)}
+                    onChange={() => onTogglePrice(range.label)}
+                    className="h-4 w-4 accent-primary-500"
+                  />
+                  {range.label}
+                </label>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="flex gap-3">
+          <button type="button" onClick={onClear} className="btn-outline flex-1">
+            Clear all
+          </button>
+          <button type="button" onClick={onClose} className="btn-primary flex-1">
+            Apply
+          </button>
         </div>
       </div>
     </div>
